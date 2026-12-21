@@ -1,13 +1,14 @@
 # fuego-os
 
-Makes one Fuego 2K Google TV (Android TV OS 14) fast and free of Bloat over ADB, without root. Two pieces that share nothing at runtime: a Mac script that drives `adb`, and our own Launcher (an Android TV app). The plan is the spec, `gh issue view 1 --repo danajerban/fuego-os`; each slice of it is a ticket (#2 to #15).
+Makes one Fuego 2K Google TV (Android TV OS 14) fast and free of Bloat over ADB, without root. Two pieces that share nothing at runtime: a Mac script that drives `adb`, and our own Launcher (an Android TV app). The plan is the spec, `gh issue view 1 --repo danajerban/fuego-os`; the tickets that built it (#2 to #15) are all closed.
 
 ## Read first
 
 - [GLOSSARY.md](GLOSSARY.md): the words to use in code, tests, docs and messages (Bloat, Snapshot, Home Takeover, Fake TV...).
 - [CONTRIBUTING.md](CONTRIBUTING.md): the rules that don't bend, how to run every test suite, and what a pull request needs.
 - [docs/adr/](docs/adr/): decisions already made, with their reasons. Read the matching one before changing anything it covers.
-- Your ticket: `gh issue view <n> --repo danajerban/fuego-os`. [docs/research/](docs/research/) holds the evidence behind package IDs and takeover pitfalls.
+- Your ticket, if you have one: `gh issue view <n> --repo danajerban/fuego-os`.
+- [docs/research/](docs/research/) holds the evidence behind package IDs and takeover pitfalls.
 
 ## Layout
 
@@ -59,15 +60,13 @@ adb -s $ANDROID_SERIAL wait-for-device   # then poll `adb shell getprop sys.boot
 adb -s emulator-<PORT> emu kill          # when done: your own port only
 ```
 
+Run the UI tests against that serial, not the `emulator-5554` in CONTRIBUTING.md.
+
 The owner's TV may be paired with this Mac over Wireless debugging, so `adb devices` lists it (possibly twice). Never run `adb` against it: always pass `-s` with your own emulator's serial, and never write to the TV without the owner's yes. Casting, HDMI switching, Wi-Fi after the takeover and the remote's buttons are checked only by the owner on the TV (casting, Wi-Fi and the remote's buttons were checked on 2026-10-23, ticket #14); say so when a change touches them.
-
-## Tests
-
-How to run each suite is in CONTRIBUTING.md under "Testing" (script tests, shellcheck, Launcher build and UI tests) and in lists/README.md under "The check". Run the Launcher's UI tests with `ANDROID_SERIAL` set to your own emulator.
 
 ## Commits
 
 - Small commits with plain imperative messages ("Add probe command").
 - Leave AI attribution and `Co-Authored-By` lines out of commits and PR bodies.
-- A line under Unreleased in CHANGELOG.md; the version stays as it is.
 - Push or open pull requests only when the owner asks.
+- A line under Unreleased in CHANGELOG.md; the version stays as it is.
